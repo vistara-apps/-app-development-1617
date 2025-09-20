@@ -1,48 +1,19 @@
-import React from 'react'
+import React from 'react';
 
-const Card = React.forwardRef(({ className = '', variant = 'default', children, ...props }, ref) => {
+function Card({ children, variant = 'default', className = '', ...props }) {
+  const baseClasses = 'bg-surface rounded-lg border border-gray-200';
   const variants = {
-    default: 'card',
-    elevated: 'card-elevated'
-  }
+    default: 'shadow-sm',
+    elevated: 'shadow-card',
+  };
+  
+  const classes = `${baseClasses} ${variants[variant]} ${className}`;
 
   return (
-    <div
-      ref={ref}
-      className={`${variants[variant]} ${className}`}
-      {...props}
-    >
+    <div className={classes} {...props}>
       {children}
     </div>
-  )
-})
+  );
+}
 
-Card.displayName = 'Card'
-
-const CardHeader = React.forwardRef(({ className = '', ...props }, ref) => (
-  <div
-    ref={ref}
-    className={`flex flex-col space-y-1.5 p-6 ${className}`}
-    {...props}
-  />
-))
-
-CardHeader.displayName = 'CardHeader'
-
-const CardTitle = React.forwardRef(({ className = '', ...props }, ref) => (
-  <h3
-    ref={ref}
-    className={`text-xl font-semibold leading-none tracking-tight ${className}`}
-    {...props}
-  />
-))
-
-CardTitle.displayName = 'CardTitle'
-
-const CardContent = React.forwardRef(({ className = '', ...props }, ref) => (
-  <div ref={ref} className={`p-6 pt-0 ${className}`} {...props} />
-))
-
-CardContent.displayName = 'CardContent'
-
-export { Card, CardHeader, CardTitle, CardContent }
+export default Card;
